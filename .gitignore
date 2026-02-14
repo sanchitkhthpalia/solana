@@ -1,0 +1,5 @@
+/target/
+*.spkg
+Cargo.lock
+.env
+*.rs.bk

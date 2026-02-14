@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package transfers.v1;
+
+message Transfer {
+  string from = 1;   // Sender base58 address
+  string to = 2;     // Receiver base58 address
+  uint64 amount = 3; // Amount in lamports
+}
+
+message Transfers {
+  repeated Transfer transfers = 1;
+}

@@ -1,0 +1,25 @@
+[package]
+name = "solana_transfers"
+version = "0.1.0"
+edition = "2021"
+description = "Substreams SPKG - Solana transfer extraction"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+substreams = "0.6"
+substreams-solana = "0.14"
+anyhow = "1.0"
+
+prost = "0.13"
+prost-types = "0.13"
+
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.2", features = ["custom"] }
+
+[profile.release]
+lto = true
+opt-level = "s"
+strip = "debuginfo"
